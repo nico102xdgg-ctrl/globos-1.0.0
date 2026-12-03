@@ -1,0 +1,49 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="globos"
+version="1.0.5"
+displayName="Los Globos"
+authors="MapacheTeam"
+description=""
+
+[[mods]]
+modId="globos_extra"
+version="1.0.5"
+displayName="Los Globos (silla, bomba y globo)"
+authors="MapacheTeam"
+description="Silla y bomba como bloques, globo como entidad. Todo se registra bajo globos:"
+
+[[dependencies.globos]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.globos]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.globos_extra]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.globos_extra]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.globos_extra]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.4,)"
+    ordering="AFTER"
+    side="BOTH"

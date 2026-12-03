@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "globos:block/silla"
+  },
+  "facing=east": {
+   "model": "globos:block/silla",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "globos:block/silla",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "globos:block/silla",
+   "y": 270
+  }
+ }
+}

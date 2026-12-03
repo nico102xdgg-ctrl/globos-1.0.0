@@ -1,0 +1,37 @@
+plugins {
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+version = '1.0.5'
+group = 'com.mapacheteam.globos'
+base { archivesName = 'globos' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft { mappings channel: 'official', version: '1.20.1' }
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar { finalizedBy 'reobfJar' }
+
+// Junta el mod nuevo con libs/globos-1_0_3.jar en UN solo jar: build/libs/globos-1_0_5.jar
+tasks.register('mergeGlobos') {
+    dependsOn 'reobfJar'
+    doLast {
+        def extra = tasks.jar.archiveFile.get().asFile
+        def baseJar = file('libs/globos-1_0_3.jar')
+        def out = new File(extra.parentFile, 'globos-1_0_5.jar')
+        ant.zip(destfile: out, duplicate: 'preserve') {
+            zipfileset(src: extra)
+            zipfileset(src: baseJar, excludes: 'META-INF/mods.toml,META-INF/MANIFEST.MF,pack.mcmeta')
+        }
+        extra.delete()
+    }
+}
+tasks.named('build') { finalizedBy 'mergeGlobos' }

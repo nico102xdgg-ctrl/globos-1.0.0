@@ -1,0 +1,8 @@
+{
+ "block.globos.silla": "Silla Globos",
+ "block.globos.pilar": "Bomba",
+ "entity.globos.globo": "Globo",
+ "entity.globos.asiento": "Asiento",
+ "item.globos.globo_huevo": "Generar globo",
+ "item.globos.link_tool": "Palo de enlace"
+}
